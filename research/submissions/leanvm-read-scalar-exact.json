@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM read-scalar exact: readScalar is the read constructor with ret",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, with no hypotheses, VerifierProgram.readScalar of Statement.Verifier.Transcript is exactly its defining clause: readScalar = VerifierProgram.read VerifierProgram.ret, the single read constructor whose continuation returns the scalar read. Hence binding any continuation f : E -> VerifierProgram beta after it gives exactly VerifierProgram.read f, with no extra program step, and binding a further g gives VerifierProgram.read (fun x => f x >>= g); in particular readScalar >>= pure = readScalar. The continuation is uniquely determined: if readScalar = VerifierProgram.read k then k = VerifierProgram.ret, and if readScalar >>= f = VerifierProgram.read k then k = f. Finally readScalar is none of the other VerifierProgram constructors: it differs from fail, from ret a for every a, from sample k for every k, from grind bits k for every bits and k, from commit height width row k for every height, width, row and k, and from query i positions k for every i, positions and k.",
+  "novelty": "Searched 2026-12-14 over the 667 submissions in contribution/research/submissions (word-boundary): readScalar occurs in only 1 (leanvm-sumcheck-count-law-b813e679), which uses it as the first step of a sumcheck program shape and states no equation about readScalar itself. None states the package proved here: the defining read-ret clause, the bind and double-bind equations readScalar >>= f = read f and (readScalar >>= f) >>= g = read (fun x => f x >>= g), the pure-bind identity, uniqueness of the read continuation before and after a bind, or distinctness from the fail, ret, sample, grind, commit and query constructors.",
+  "prior_art": [
+    {
+      "reference": "leanVM pinned formal/Statement/Verifier/Transcript.lean VerifierProgram.readScalar definition",
+      "relationship": "Defines readScalar as read ret. It does not state the bind or double-bind equations, continuation uniqueness, or constructor distinctness proved here."
+    },
+    {
+      "reference": "leanvm-sumcheck-count-law-b813e679",
+      "relationship": "Uses readScalar as the first step of sumcheck plain/equality program shapes. It states no equation about readScalar itself, and no sumcheck fact is reproved here."
+    },
+    {
+      "reference": "leanvm-transcript-records-exact",
+      "relationship": "Characterizes the transcript record structures and the readCommitment/queryOpenings helpers. It does not state readScalar's constructor, bind, uniqueness or distinctness facts, and none of its record facts is reproved here."
+    }
+  ],
+  "research_direction": "Verifier/Transcript.lean: readScalar exact",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search on 2026-12-14 over the 667 research submissions in contribution/research/submissions (word-boundary) for readScalar: it occurs in 1 submission, as a step of a sumcheck program shape, stating no readScalar equation, plus the pinned upstream definition at leanVM@b813e679. The theorem was stated directly over that definition and proved from it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-read-scalar-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanvm-read-scalar-exact.json --lean with the pinned Policy v7 verifier (Lean 4.36.0)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3832bDFE36f6d87Aa03E2FeCe80F68a2B9F12d88",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected VerifierProgram.readScalar from Verifier/Transcript.lean in the pinned leanVM source, stated its constructor, bind and distinctness theorem, and wrote the Lean proof and this record."
+  },
+  "limitations": "This characterizes only the VerifierProgram.readScalar definition in Verifier/Transcript.lean by its defining clause, its binds and constructor distinctness. It does not prove how run executes a read against proof bytes or the sponge, that the scalar read is the correct transcript value, Fiat-Shamir soundness, or conformance of the Rust verifier."
+}
